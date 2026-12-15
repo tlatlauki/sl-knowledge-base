@@ -24,11 +24,11 @@ Decisiones de esta etapa (Dario, 2026-12-15):
 
 Python 3.12, solo `httpx`. Salidas en `docs/evidencia/fase-0/` sin secretos ni datos de clientes.
 
-- [ ] **T-08 Odoo.** `deploy/verificacion/verificar_odoo.py`: `search_read` de tickets del piloto y un intento de `write` que debe fallar (RNF-02).
-- [ ] **T-09 Basecamp.** `verificar_basecamp.py`: renueva el token, lee columnas y tarjetas de `Carnemart.com - 2026`.
-- [ ] **T-10 OpenAI.** `verificar_openai.py`: una llamada por cada modelo de la sección 3.1 con `store=false`; informa los IDs que fallan.
-- [ ] **T-11 Resend.** `enviar_prueba_resend.py`: envía el correo de prueba.
-- [ ] **T-12 VPS y DNS.** `verificar_vps.py`: resuelve `kb.` y `chat.dariomorales.com.mx`; revisa SSH y Docker si hay acceso.
+- [x] **T-08 Odoo.** `deploy/verificacion/verificar_odoo.py`: `search_read` de tickets del piloto y un intento de `write` que debe fallar (RNF-02).
+- [x] **T-09 Basecamp.** `verificar_basecamp.py`: renueva el token, lee columnas y tarjetas de `Carnemart.com - 2026`.
+- [x] **T-10 OpenAI.** `verificar_openai.py`: una llamada por cada modelo de la sección 3.1 con `store=false`; informa los IDs que fallan.
+- [x] **T-11 Resend.** `enviar_prueba_resend.py`: envía el correo de prueba.
+- [x] **T-12 VPS y DNS.** `verificar_vps.py`: resuelve `kb.` y `chat.dariomorales.com.mx`; revisa SSH y Docker si hay acceso.
 
 **Ejecución:** la hago yo con tu `.env`; si falla algo que depende de ti (permisos, DNS), te lo reporto.
 
