@@ -10,7 +10,7 @@ Se actualiza al cerrar cada tarea (sección 11 de `Requerimientos/01-requerimien
 | RM-PRE-02 | `specs/fase-0/tasks.md` T-09 | | `docs/evidencia/fase-0/resumen-verificaciones.md` | Cumplido | 2026-12-15 |
 | RM-PRE-03 | `specs/fase-0/tasks.md` T-10 | | EX-02 cerrada (`docs/excepciones.md`); `verificar_openai.py` OK con la key del proyecto; límite de gasto configurado y retención cero solicitada (confirmado por Dario) | Cumplido | 2026-12-15 |
 | RM-PRE-04 | `specs/fase-0/tasks.md` T-16 | | | Pendiente | |
-| RM-PRE-05 | `specs/fase-0/tasks.md` T-13 a T-15 | | | Pendiente | |
+| RM-PRE-05 | `specs/fase-0/tasks.md` T-13 a T-15 | | Muestra de 20 tarjetas y 19 tickets en `tests/fixtures/real/` (local); falta anonimizar | En curso | 2026-12-15 |
 | RM-PRE-06 | `specs/fase-0/tasks.md` T-01 a T-07 | | | En curso | |
 | RM-PRE-07 | `specs/fase-0/tasks.md` T-17 | | | Pendiente | |
 | RM-PRE-08 | `specs/fase-0/tasks.md` T-12 | | Resumen de verificaciones; SSH por llave y Easypanel confirmados por Dario; falta snapshot | En curso | 2026-12-15 |
