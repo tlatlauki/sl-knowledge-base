@@ -10,6 +10,8 @@ import json
 import re
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any
 
 import httpx
@@ -56,6 +58,25 @@ def paginar(http: httpx.Client, url: str | None) -> list[dict[str, Any]]:
         enlace = r.links.get("next")
         url = enlace["url"] if enlace else None
     return filas
+
+
+@contextmanager
+def basecamp_sesion(env: dict[str, str]) -> Iterator[tuple[httpx.Client, str]]:
+    """Cliente de Basecamp ya autenticado y la URL base de la cuenta."""
+    base = f"https://3.basecampapi.com/{env['BASECAMP_ACCOUNT_ID']}"
+    with httpx.Client(timeout=30, headers=UA) as http:
+        r = http.post(
+            "https://launchpad.37signals.com/authorization/token",
+            params={
+                "type": "refresh",
+                "client_id": env["BASECAMP_CLIENT_ID"],
+                "client_secret": env["BASECAMP_CLIENT_SECRET"],
+                "refresh_token": env["BASECAMP_REFRESH_TOKEN"],
+            },
+        )
+        r.raise_for_status()
+        http.headers["Authorization"] = f"Bearer {r.json()['access_token']}"
+        yield http, base
 
 
 def elegir(tarjetas: list[dict[str, Any]], cupo: int) -> list[dict[str, Any]]:
