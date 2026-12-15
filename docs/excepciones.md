@@ -20,23 +20,22 @@ Desv√≠os aceptados por el responsable respecto al documento maestro. Cada una ti
 4. La clave solo se usa en staging y no se comparte.
 5. Antes de cerrar P0 se crea el usuario de integraci√≥n de solo lectura, se reemplaza la clave y `verificar_odoo.py` termina en `[OK]`.
 
-**Cierre.** Se cierra cuando la verificaci√≥n de RM-PRE-01 pasa con la clave de solo lectura. La excepci√≥n se retira entonces de este documento marc√°ndola `Cerrada`.
+**Cierre.** Se cierra cuando la verificaci√≥n de RM-PRE-01 pasa con la clave de solo lectura. La excepci√≥n se marca entonces `Cerrada`.
 
-## EX-02. Key de OpenAI de desarrollo sin lÌmite de gasto ni retenciÛn cero
+## EX-02. Key de OpenAI de desarrollo sin l√≠mite de gasto ni retenci√≥n cero
 
 | Campo | Valor |
 | --- | --- |
 | Fecha | 2026-12-15 |
 | Autoriza | Dario Morales |
 | Requerimientos afectados | RM-PRE-03, RNF-13, RM-PRE-12, puerta P0 |
-| Estado | Vigente |
+| Estado | Cerrada (2026-12-15) |
 
-**SituaciÛn.** La key de OpenAI configurada es de desarrollo: sin proyecto propio de la plataforma, sin lÌmite de gasto mensual y sin solicitud de retenciÛn cero.
+**Situaci√≥n.** La key de OpenAI configurada era de desarrollo: sin proyecto propio de la plataforma, sin l√≠mite de gasto mensual y sin solicitud de retenci√≥n cero.
 
-**Condiciones.**
-1. RM-PRE-03 y RM-PRE-12 permanecen `En curso`.
-2. Todas las llamadas usan `store=false`.
-3. Con esta key solo se hacen verificaciones de conectividad y pruebas con datos sintÈticos. No se envÌan a OpenAI datos reales de clientes (por ejemplo, la clasificaciÛn `llm.classify` de tickets reales de RM-DAT-04 espera a la key definitiva).
-4. Antes de cerrar P0 se crea el proyecto de OpenAI de la plataforma con su lÌmite mensual, se solicita la retenciÛn cero (o se documenta por quÈ no aplica) y se reemplaza la key.
+**Condiciones (mientras estuvo vigente).**
+1. RM-PRE-03 y RM-PRE-12 permanec√≠an `En curso`.
+2. Todas las llamadas usaban `store=false`.
+3. Con esa key solo se hac√≠an verificaciones de conectividad y pruebas con datos sint√©ticos, sin datos reales de clientes.
 
-**Cierre.** Se cierra al completar RM-PRE-03 con la key definitiva.
+**Cierre.** Dario confirm√≥ el 2026-12-15 que la key pertenece ya al proyecto de OpenAI de la plataforma, con l√≠mite de gasto mensual configurado y solicitud de retenci√≥n cero enviada. Verificada con `verificar_openai.py` (4 modelos, `store=false`). Queda pendiente solo la respuesta de OpenAI a la solicitud de retenci√≥n cero (RM-PRE-12).
