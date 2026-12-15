@@ -1,0 +1,27 @@
+# Secretos (RNF-12)
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Datos reales de clientes: nunca al repositorio público
+tests/fixtures/real/*
+!tests/fixtures/real/.gitkeep
+docs/evidencia/**/salida-*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor y sistema
+.vscode/
+.idea/
+Thumbs.db
