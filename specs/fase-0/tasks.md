@@ -1,4 +1,4 @@
-﻿# Fase 0: Preparación. Tareas
+# Fase 0: Preparación. Tareas
 
 Cubre: RM-PRE-01 a RM-PRE-13 (según `requirements.md`). Estado: borrador para revisión.
 

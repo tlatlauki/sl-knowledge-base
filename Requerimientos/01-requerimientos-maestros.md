@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.5 |
+| Versión | 1.6 |
 | Fecha | 2026-12-15 |
 | Responsable | Dario Morales |
 | Documento de referencia | `Requerimientos/plan-tecnico.md` |
@@ -63,7 +63,7 @@ La plataforma reúne tickets de Odoo, tarjetas de Basecamp, una wiki curada y, m
 | D2 | Seguimiento técnico | Basecamp, versión más reciente; una tabla de tarjetas por proyecto. Los proyectos se nombran por cliente y año (ej. `Carnemart.com - 2026`). |
 | D3 | Liga ticket-tarjeta | Ya existe vía automatización (n8n o Make): referencia visible al final del título de la tarjeta, notas con campos etiquetados y enlace al ticket, y notas `[bc-reply]` en Odoo con la URL de la tarjeta. El id interno y la referencia visible del ticket son números distintos. |
 | D4 | Git | Hoy PR y commits no mencionan el ticket. Se adopta convención desde la fase 3; las ligas históricas son aproximadas. |
-| D5 | VPS | Contabo Cloud VPS 10 NVMe: 4 núcleos, 8 GB RAM, 75 GB NVMe. Docker Compose. |
+| D5 | VPS | Contabo Cloud VPS 10 NVMe: 4 núcleos, 8 GB RAM, 75 GB NVMe, con Ubuntu y Easypanel como panel de despliegue (confirmado por Dario, 2026-12-15). Contenedores con Docker Compose. Cómo conviven Easypanel y el servicio `proxy` (Caddy) queda para la especificación de la fase 1 (ver bitácora v1.6). |
 | D6 | Proveedor de IA | La plataforma usa solo OpenAI, con la API de pago por uso. Solo se envían los fragmentos necesarios para cada pregunta. |
 | D7 | Embeddings | `BAAI/bge-m3` local en el VPS. |
 | D8 | Autenticación | Propia de la plataforma (usuarios, 2FA y OAuth 2.1 dentro de `kb-api`), sin proveedor corporativo. |
@@ -260,7 +260,7 @@ Objetivo: tener todos los accesos, datos de prueba y el repositorio listos para 
 
 ### RM-PRE-03 Cuenta de la API de OpenAI
 **Prioridad:** Debe · **Verificación:** Manual
-- [ ] Existe una API key dedicada a la plataforma, en un proyecto de OpenAI propio.
+- [ ] Existe una API key dedicada a la plataforma, en un proyecto de OpenAI propio. Mientras se use una key de desarrollo rige la excepción EX-02 (`docs/excepciones.md`).
 - [ ] El proyecto tiene un límite de gasto mensual configurado.
 - [ ] Se confirmaron en la cuenta los IDs exactos de los modelos de la sección 3.1, con una llamada de prueba a cada uno, y la sección 3.1 se actualizó si alguno cambió.
 - [ ] El proyecto de OpenAI está configurado según RNF-13 (`store=false` y solicitud de retención cero).
@@ -293,7 +293,7 @@ Objetivo: tener todos los accesos, datos de prueba y el repositorio listos para 
 
 ### RM-PRE-08 VPS y DNS
 **Prioridad:** Debe · **Verificación:** Manual
-- [ ] El VPS de Contabo (D5) tiene Ubuntu LTS (o la distribución acordada), Docker y acceso SSH solo con llave.
+- [ ] El VPS de Contabo (D5) tiene Ubuntu LTS, Easypanel (que gestiona Docker en el servidor) y acceso SSH solo con llave. Si Docker no está disponible por línea de comandos en el servidor, se instala o se documenta cómo se despliega desde Easypanel.
 - [ ] Los registros DNS `kb.dariomorales.com.mx` y `chat.dariomorales.com.mx` (y en la fase 3 `wiki.`) apuntan a la IP del VPS.
 - [ ] Hay un snapshot inicial del VPS antes de instalar la plataforma.
 
@@ -835,6 +835,7 @@ Estados posibles: `Pendiente`, `En curso`, `Cumplido`, `Pospuesto` (con motivo) 
 
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
+| 1.6 | 2026-12-15 | D5 y RM-PRE-08: el VPS tiene Ubuntu y Easypanel (que usa Docker por debajo), con SSH solo por llave. RM-PRE-03: la key actual de OpenAI es de desarrollo, sin límite de gasto ni solicitud de retención cero; se registra la excepción EX-02. Pendiente de decidir en la especificación de la fase 1: Easypanel usa su propio proxy (Traefik) en los puertos 80 y 443, lo que puede chocar con el servicio `proxy` (Caddy) de D12 y RM-INF-01 a RM-INF-02. | Aclaraciones de Dario sobre el entorno real. |
 | 1.5 | 2026-12-15 | RM-PRE-06: los documentos maestros viven en `Requerimientos/` y `docs/` es la documentación final; el repositorio es público, así que los fixtures reales no se versionan y solo se suben anonimizados. | Decisión de Dario sobre la estructura de carpetas; riesgo de privacidad (D16, RNF-13) por repositorio público. |
 | 1.4 | 2026-12-15 | El chat web (RM-WEB-01) pasa de la fase 3 al MVP como `Debe`, como interfaz propia servida por `kb-api`; ajustes en D11, D19, sección 2.3, RM-PRE-08, RM-PRE-11 y puerta P2. | Pedido de Dario. |
 | 1.3 | 2026-12-15 | Se retira la sección 3.2 (modelos para desarrollar): la elección de herramientas y modelos de desarrollo queda fuera de este documento. | Pedido de Dario. |

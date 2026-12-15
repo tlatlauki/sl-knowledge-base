@@ -21,3 +21,22 @@ DesvÃ­os aceptados por el responsable respecto al documento maestro. Cada una ti
 5. Antes de cerrar P0 se crea el usuario de integraciÃ³n de solo lectura, se reemplaza la clave y `verificar_odoo.py` termina en `[OK]`.
 
 **Cierre.** Se cierra cuando la verificaciÃ³n de RM-PRE-01 pasa con la clave de solo lectura. La excepciÃ³n se retira entonces de este documento marcÃ¡ndola `Cerrada`.
+
+## EX-02. Key de OpenAI de desarrollo sin límite de gasto ni retención cero
+
+| Campo | Valor |
+| --- | --- |
+| Fecha | 2026-12-15 |
+| Autoriza | Dario Morales |
+| Requerimientos afectados | RM-PRE-03, RNF-13, RM-PRE-12, puerta P0 |
+| Estado | Vigente |
+
+**Situación.** La key de OpenAI configurada es de desarrollo: sin proyecto propio de la plataforma, sin límite de gasto mensual y sin solicitud de retención cero.
+
+**Condiciones.**
+1. RM-PRE-03 y RM-PRE-12 permanecen `En curso`.
+2. Todas las llamadas usan `store=false`.
+3. Con esta key solo se hacen verificaciones de conectividad y pruebas con datos sintéticos. No se envían a OpenAI datos reales de clientes (por ejemplo, la clasificación `llm.classify` de tickets reales de RM-DAT-04 espera a la key definitiva).
+4. Antes de cerrar P0 se crea el proyecto de OpenAI de la plataforma con su límite mensual, se solicita la retención cero (o se documenta por qué no aplica) y se reemplaza la key.
+
+**Cierre.** Se cierra al completar RM-PRE-03 con la key definitiva.
