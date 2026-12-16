@@ -102,6 +102,39 @@ def test_sinteticos_no_tienen_correos_ni_telefonos_ni_tokens() -> None:
             assert token.startswith("TOKEN-REDACTADO"), f"{f.name}: {token[:10]}"
 
 
+def test_urls_externas_se_sustituyen() -> None:
+    a = Anonimizador({})
+    salida = a.texto("ver https://www.google.com/maps/place/Calle+Real+12 y https://x.odoo.com/odoo/helpdesk.ticket/12069")
+    assert "google" not in salida and "Calle" not in salida
+    assert f"https://odoo.ejemplo.test/odoo/helpdesk.ticket/{a.entero(12069)}" in salida
+
+
+def test_modo_estricto_sustituye_nombres_fuera_de_vocabulario() -> None:
+    a = Anonimizador({}, vocabulario={"buen", "día", "revisamos"})
+    salida = a.objeto({"body": "Buen día, Rigoberto: revisamos el caso."})
+    assert "Rigoberto" not in salida["body"]
+    assert salida["body"].startswith("Buen día, ")
+    assert a.objeto({"type": "Kanban::Card"}) == {"type": "Kanban::Card"}
+
+
+def test_nombre_del_cliente_se_sustituye_tambien_dentro_de_palabras() -> None:
+    a = Anonimizador({})
+    salida = a.texto("embajadores_carnemart en bafarmktc.com y Informe%20Carnemart.docx")
+    assert not re.search(r"carnemar|bafar", salida, re.IGNORECASE)
+
+
+def test_sinteticos_no_nombran_al_cliente() -> None:
+    for f in _archivos():
+        assert not re.search(r"carnemar|bafar", f.read_text("utf-8"), re.IGNORECASE), f.name
+
+
+def test_sinteticos_solo_tienen_urls_permitidas() -> None:
+    permitidos = ("ejemplo.test", "basecamp.com", "basecampapi.com", "37signals.com")
+    for f in _archivos():
+        for url in re.findall(r"https?://([^/\s\"'<>\\]+)", f.read_text("utf-8")):
+            assert url.lower().endswith(permitidos), f"{f.name}: {url}"
+
+
 def test_sinteticos_conservan_relacion_ref_id() -> None:
     tickets = [f for f in _archivos() if f.name.startswith("ticket-")]
     for f in tickets:
@@ -129,6 +162,8 @@ def test_sinteticos_no_contienen_ningun_termino_de_la_lista() -> None:
     # Las palabras de claves JSON, los números y las partes que no son nombres no se sustituyen.
     reales = [json.loads(f.read_text("utf-8")) for f in sorted(REAL.glob("t*-*.json"))]
     protegidas = {p.lower() for p in palabras_de_claves(reales)} | {"com", "www"}
+    protegidas |= {p.lower() for p in terminos.get("permitidos", [])}
+    lista = [t for t in lista if t.strip().lower().split(".")[0] not in protegidas]
     lista = [t for t in lista if not t.strip().isdigit() and t.strip().lower() not in protegidas]
     contenido = "\n".join(_valores(json.loads(f.read_text("utf-8"))) for f in _archivos())
     for termino in {t.strip() for t in lista if len(t.strip()) >= 3}:
