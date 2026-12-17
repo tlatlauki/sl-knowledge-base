@@ -1,0 +1,9 @@
+title = "sl-knowledge-base"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Falsos positivos conocidos"
+# Nombre de dominio público de Basecamp en la lista de hosts que el anonimizador conserva.
+regexes = ['''37signals\.com''']

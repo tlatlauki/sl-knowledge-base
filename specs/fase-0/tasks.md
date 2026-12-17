@@ -34,9 +34,9 @@ Python 3.12, solo `httpx`. Salidas en `docs/evidencia/fase-0/` sin secretos ni d
 
 ## Bloque C. Datos del piloto (RM-PRE-04, RM-PRE-05)
 
-- [ ] **T-13 Extractor de muestra.** Script que descarga 10 tickets y 10 tarjetas del piloto a `tests/fixtures/real/` (ignorado por Git).
-- [ ] **T-14 Anonimizador.** Script que produce los sintéticos conservando la estructura; prueba de que no quedan correos, teléfonos ni nombres de la lista original.
-- [ ] **T-15 Variaciones.** `docs/ligas-variaciones.md`: campos faltantes, formatos antiguos, tarjetas a mano, a partir de los datos reales.
+- [x] **T-13 Extractor de muestra.** Script que descarga 10 tickets y 10 tarjetas del piloto a `tests/fixtures/real/` (ignorado por Git).
+- [x] **T-14 Anonimizador.** Script que produce los sintéticos conservando la estructura; prueba de que no quedan correos, teléfonos ni nombres de la lista original.
+- [x] **T-15 Variaciones.** `docs/ligas-variaciones.md`: campos faltantes, formatos antiguos, tarjetas a mano, a partir de los datos reales.
 - [ ] **T-16 Esquema de evaluación.** `eval/piloto.yaml` con esquema, validador de cuotas (5/5/5/3) y 5 preguntas de ejemplo; Dario completa las 30 con ayuda del agente.
 
 ## Bloque D. Documentos de decisión y privacidad (RM-PRE-07, 11, 12, 13)

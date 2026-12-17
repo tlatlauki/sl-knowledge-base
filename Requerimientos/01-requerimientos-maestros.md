@@ -1,8 +1,8 @@
-# Requerimientos maestros: Base de conocimiento de proyectos con RAG y MCP
+﻿# Requerimientos maestros: Base de conocimiento de proyectos con RAG y MCP
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 1.6 |
+| Versión | 1.7 |
 | Fecha | 2026-12-15 |
 | Responsable | Dario Morales |
 | Documento de referencia | `Requerimientos/plan-tecnico.md` |
@@ -480,7 +480,7 @@ Objetivo: preguntar por MCP o por el chat web sobre el proyecto piloto y recibir
 ### RM-LIG-01 Lectura de notas de tarjeta
 **Prioridad:** Debe · **Verificación:** Auto
 - [ ] El parser extrae de las notas: `Migrado desde Odoo Helpdesk ticket #<id> (ref visible #<ref>)`, `Cliente`, `Prioridad`, `Responsable`, `Fecha límite`, `Descripción`, `Detalle`, `Antecedentes en Odoo`, `Enlace` y los criterios de Análisis, Ejecución y Seguimiento.
-- [ ] Tolera campos faltantes, orden distinto y texto adicional sin fallar.
+- [ ] Tolera campos faltantes, orden distinto y texto adicional sin fallar. En el piloto (últimos 3 meses) solo 11 % de las tarjetas traen `Migrado desde…` y menos de 20 % traen `Cliente` y `Prioridad`; el resto no tiene notas con ese formato, así que ningún otro componente depende de que existan.
 - [ ] Pasa las pruebas con todos los fixtures de RM-PRE-05.
 - [ ] Las notas sin formato estándar pasan al respaldo con LLM (`llm.notes_fallback`) y su resultado queda marcado como inferido.
 
@@ -491,7 +491,8 @@ Objetivo: preguntar por MCP o por el chat web sobre el proyecto piloto y recibir
 - [ ] Aplica las reglas en este orden de confianza: (1) URL `helpdesk.ticket/<id>` en el campo `Enlace`; (2) línea `Migrado desde…`; (3) nota `[bc-reply]` con la URL de la tarjeta; (4) `(#<ref>)` al final del título, buscando por referencia visible; (5) sugerencia por similitud (fase 3).
 - [ ] Las reglas 1 a 4 generan relaciones con confianza 1.0.
 - [ ] Si dos reglas apuntan a tickets distintos, la tarjeta queda marcada para revisión y no se crea la liga.
-- [ ] En el proyecto piloto, al menos 95 % de las tarjetas creadas por la automatización quedan ligadas (medido contra RM-PRE-05).
+- [ ] En el proyecto piloto, al menos 95 % de las tarjetas que traen alguna de las marcas de las reglas 1 a 4 quedan ligadas al ticket correcto (medido contra RM-PRE-05). En los últimos 3 meses del piloto la regla 4 (título con `(#<ref>)`) cubre 73 % de las tarjetas y es la única marca en 30 %; 25 % no tiene ninguna marca y queda sin liga hasta la fase 3 (RM-LIG-07).
+- [ ] Se reporta cuántas tarjetas del piloto quedan sin liga, para que no se confundan con fallos del detector.
 
 ### RM-LIG-03 Notas `[bc-reply]`
 **Prioridad:** Debe · **Verificación:** Auto
@@ -505,7 +506,7 @@ Objetivo: preguntar por MCP o por el chat web sobre el proyecto piloto y recibir
 
 ### RM-LIG-05 Resolución y esfuerzo
 **Prioridad:** Debe · **Verificación:** Auto
-- [ ] Los criterios y las subtareas Análisis, Ejecución y Seguimiento, con sus fechas de cierre, se guardan como la solución del ticket (`resuelto_por`).
+- [ ] Las subtareas y los criterios de la tarjeta, con sus fechas de cierre, se guardan como la solución del ticket (`resuelto_por`). Las subtareas Análisis, Ejecución y Seguimiento aparecen juntas solo en 14 % de las tarjetas recientes del piloto; cuando faltan, la solución se arma con las demás subtareas y con los comentarios de cierre.
 - [ ] El comentario de cierre o la subtarea de Seguimiento cerrada se indexan con `tipo_contenido=resolucion`.
 - [ ] Las horas de Basecamp y las hojas de horas de Odoo se guardan como esfuerzo del ticket.
 
@@ -835,6 +836,7 @@ Estados posibles: `Pendiente`, `En curso`, `Cumplido`, `Pospuesto` (con motivo) 
 
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
+| 1.7 | 2026-12-15 | RM-LIG-01, RM-LIG-02 y RM-LIG-05 se ajustan a lo observado en el piloto (69 tarjetas de los últimos 3 meses y 53 tickets enlazados): la regla 4 (`(#<ref>)` en el título) es la liga dominante, las notas etiquetadas son minoría, las tres subtareas aparecen en 14 % de las tarjetas y 25 % no tiene ninguna marca. La meta de 95 % se mide sobre tarjetas con alguna marca. Además: ningún ticket del piloto tiene tipo de Odoo (RM-PRE-13) y las etiquetas temáticas existentes (por ejemplo `BUG`, `Incidencias`, `Issue`) pueden apoyar la clasificación inferida (RM-DAT-04). | Análisis de datos reales pedido por Dario. |
 | 1.6 | 2026-12-15 | D5 y RM-PRE-08: el VPS tiene Ubuntu y Easypanel (que usa Docker por debajo), con SSH solo por llave. RM-PRE-03: la key actual de OpenAI es de desarrollo, sin límite de gasto ni solicitud de retención cero; se registra la excepción EX-02. Pendiente de decidir en la especificación de la fase 1: Easypanel usa su propio proxy (Traefik) en los puertos 80 y 443, lo que puede chocar con el servicio `proxy` (Caddy) de D12 y RM-INF-01 a RM-INF-02. | Aclaraciones de Dario sobre el entorno real. |
 | 1.5 | 2026-12-15 | RM-PRE-06: los documentos maestros viven en `Requerimientos/` y `docs/` es la documentación final; el repositorio es público, así que los fixtures reales no se versionan y solo se suben anonimizados. | Decisión de Dario sobre la estructura de carpetas; riesgo de privacidad (D16, RNF-13) por repositorio público. |
 | 1.4 | 2026-12-15 | El chat web (RM-WEB-01) pasa de la fase 3 al MVP como `Debe`, como interfaz propia servida por `kb-api`; ajustes en D11, D19, sección 2.3, RM-PRE-08, RM-PRE-11 y puerta P2. | Pedido de Dario. |
