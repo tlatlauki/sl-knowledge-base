@@ -19,6 +19,8 @@ target-version = "py312"
 [tool.mypy]
 python_version = "3.12"
 strict = true
+mypy_path = "deploy/verificacion"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["deploy/verificacion"]
